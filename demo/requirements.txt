@@ -1,0 +1,4 @@
+# Demo manifest: one old pinned version (CVE lookup) + one typosquat ("reqeusts").
+flask==2.0.1
+reqeusts==2.25.0
+numpy==1.26.0

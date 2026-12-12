@@ -1,0 +1,29 @@
+{
+  "entropy_threshold": 4.5,
+  "entropy_min_length": 20,
+  "typosquat_threshold": 0.85,
+  "severity_weights": {
+    "critical": 10,
+    "high": 7,
+    "medium": 4,
+    "low": 1
+  },
+  "block_total_score": 10,
+  "ignore_paths": [
+    ".git/*",
+    "node_modules/*",
+    "venv/*",
+    ".venv/*",
+    "__pycache__/*",
+    "dist/*",
+    "build/*",
+    "*.egg-info/*",
+    "tests/*",
+    "docs/*",
+    "demo/*"
+  ],
+  "extra_popular_packages": {
+    "PyPI": [],
+    "npm": []
+  }
+}

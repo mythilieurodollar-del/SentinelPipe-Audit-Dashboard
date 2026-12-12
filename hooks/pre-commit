@@ -1,0 +1,5 @@
+#!/bin/sh
+# Reference copy of the hook. `python -m sentinelpipe install-hook` writes the real one,
+# with the full path of the Python that installed it (so git never needs PATH set up).
+python -m sentinelpipe scan --staged
+exit $?

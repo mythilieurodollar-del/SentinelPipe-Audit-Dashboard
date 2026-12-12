@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SentinelPipe Audit Dashboard</title>
+<style>
+  :root { --navy:#1B2A4A; --blue:#2E5EAA; --bg:#F4F6FA; --text:#1F2937; --gray:#5B6472;
+          --critical:#C0392B; --high:#D97706; --medium:#B7950B; --low:#5B6472; --pass:#1E8449; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); margin:0; }
+  header { background:var(--navy); color:#fff; padding:20px 32px; }
+  header h1 { margin:0; font-size:22px; } header a { color:#fff; text-decoration:none; }
+  main { max-width:1100px; margin:0 auto; padding:24px 32px; }
+  .table-wrap { overflow-x:auto; border-radius:8px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  table { width:100%; border-collapse:collapse; background:#fff; }
+  th,td { text-align:left; padding:10px 14px; border-bottom:1px solid #E5E7EB; font-size:14px; overflow-wrap:anywhere; }
+  th { background:#EEF1F7; color:var(--gray); font-weight:600; }
+  tr:last-child td { border-bottom:none; }
+  a.rowlink { text-decoration:none; color:var(--blue); font-weight:600; }
+  .badge { display:inline-block; padding:3px 10px; border-radius:12px; font-size:12px; font-weight:700; color:#fff; }
+  .badge-BLOCK{background:var(--critical)} .badge-WARNING{background:var(--medium)} .badge-PASS{background:var(--pass)}
+  .sev{font-weight:700} .sev-critical{color:var(--critical)} .sev-high{color:var(--high)} .sev-medium{color:var(--medium)} .sev-low{color:var(--low)}
+  .card { background:#fff; border-radius:8px; padding:18px 22px; margin-bottom:20px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .card h2 { margin-top:0; font-size:16px; color:var(--navy); }
+  .stat-row { display:flex; gap:20px; flex-wrap:wrap; margin-bottom:20px; }
+  .stat-box { background:#fff; border-radius:8px; padding:16px 20px; box-shadow:0 1px 3px rgba(0,0,0,.08); min-width:140px; }
+  .stat-box .num { font-size:26px; font-weight:700; color:var(--navy); }
+  .stat-box .label { font-size:12px; color:var(--gray); text-transform:uppercase; letter-spacing:.04em; }
+  .empty { color:var(--gray); font-style:italic; padding:16px; text-align:center; }
+  .btn { display:inline-block; padding:6px 12px; border-radius:6px; background:var(--blue); color:#fff; text-decoration:none; font-size:13px; margin-right:6px; }
+  code { background:#EEF1F7; padding:2px 6px; border-radius:4px; }
+</style>
+</head>
+<body>
+<header><h1><a href="/">SentinelPipe Audit Dashboard</a></h1></header>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

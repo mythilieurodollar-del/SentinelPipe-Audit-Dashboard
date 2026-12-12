@@ -1,0 +1,33 @@
+# GitHub Actions template. Copy to  .github/workflows/sentinelpipe.yml  in the repo you want to protect.
+# The job FAILS (blocking the merge / deploy) whenever SentinelPipe returns BLOCK (exit code 1).
+#
+# NOTE: this project's own demo/ folder contains deliberately fake secrets, so remove it or keep
+# "demo/*" in ignore_paths in sentinelpipe.config.json before enabling this on this very repo.
+name: SentinelPipe security scan
+on: [push, pull_request]
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install SentinelPipe
+        run: |
+          python -m pip install requests flask GitPython
+          python -m pip install -e .
+      - name: Scan changed files
+        run: python -m sentinelpipe scan --changed-only --base origin/${{ github.base_ref || github.event.repository.default_branch }} .
+      - name: Export JSON report
+        if: always()
+        run: python -m sentinelpipe export 1 --format json --out sentinelpipe-report.json
+      - name: Upload JSON report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sentinelpipe-json-report
+          path: sentinelpipe-report.json

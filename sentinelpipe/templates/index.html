@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+{% set blocked = scans|selectattr("verdict", "equalto", "BLOCK")|list|length %}
+{% set warned  = scans|selectattr("verdict", "equalto", "WARNING")|list|length %}
+{% set passed  = scans|selectattr("verdict", "equalto", "PASS")|list|length %}
+
+<div class="stat-row">
+  <div class="stat-box"><div class="num">{{ scans|length }}</div><div class="label">Total scans</div></div>
+  <div class="stat-box"><div class="num">{{ blocked }}</div><div class="label">Blocked</div></div>
+  <div class="stat-box"><div class="num">{{ warned }}</div><div class="label">Warnings</div></div>
+  <div class="stat-box"><div class="num">{{ passed }}</div><div class="label">Passed</div></div>
+</div>
+
+<div class="card">
+  <h2>Most common leak / issue types</h2>
+  {% if stats %}
+  <div class="table-wrap"><table>
+    <tr><th>Type</th><th>Category</th><th>Occurrences</th></tr>
+    {% for s in stats %}<tr><td>{{ s.type }}</td><td>{{ s.category }}</td><td>{{ s.count }}</td></tr>{% endfor %}
+  </table></div>
+  {% else %}<p class="empty">No findings logged yet.</p>{% endif %}
+</div>
+
+<div class="card">
+  <h2>Vulnerable / suspicious packages</h2>
+  {% if packages %}
+  <div class="table-wrap"><table>
+    <tr><th>Package</th><th>CVE findings</th><th>Typosquat findings</th><th>Scans seen in</th></tr>
+    {% for p in packages %}<tr><td>{{ p.package }}</td><td>{{ p.cves }}</td><td>{{ p.typosquats }}</td><td>{{ p.scans_seen }}</td></tr>{% endfor %}
+  </table></div>
+  {% else %}<p class="empty">No dependency issues logged yet.</p>{% endif %}
+</div>
+
+<div class="card">
+  <h2>Scan history</h2>
+  {% if scans %}
+  <div class="table-wrap"><table>
+    <tr><th>ID</th><th>Timestamp (UTC)</th><th>Repo</th><th>Commit</th><th>Verdict</th><th>Score</th><th>Secrets</th><th>Deps</th></tr>
+    {% for s in scans %}
+    <tr>
+      <td><a class="rowlink" href="/scan/{{ s.id }}">#{{ s.id }}</a></td>
+      <td>{{ s.timestamp }}</td><td>{{ s.repo }}</td><td>{{ s.commit_hash }}</td>
+      <td><span class="badge badge-{{ s.verdict }}">{{ s.verdict }}</span></td>
+      <td>{{ s.score }}</td><td>{{ s.secret_count }}</td><td>{{ s.dependency_count }}</td>
+    </tr>
+    {% endfor %}
+  </table></div>
+  {% else %}<p class="empty">No scans yet. Run <code>python -m sentinelpipe scan demo</code> to get started.</p>{% endif %}
+</div>
+{% endblock %}

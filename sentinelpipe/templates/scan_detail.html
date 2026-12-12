@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<p><a class="rowlink" href="/">&larr; Back to history</a></p>
+
+<div class="card">
+  <h2>Scan #{{ scan.id }} &mdash; {{ scan.repo }} @ {{ scan.commit_hash }}</h2>
+  <p><span class="badge badge-{{ scan.verdict }}">{{ scan.verdict }}</span>
+     &nbsp; Risk score: <strong>{{ scan.score }}</strong> &nbsp;|&nbsp; {{ scan.timestamp }} UTC</p>
+  <a class="btn" href="/scan/{{ scan.id }}/export.csv">Export CSV</a>
+  <a class="btn" href="/scan/{{ scan.id }}/export.json">Export JSON</a>
+</div>
+
+<div class="card">
+  <h2>Findings ({{ findings|length }})</h2>
+  {% if findings %}
+  <div class="table-wrap"><table>
+    <tr><th>Severity</th><th>Category</th><th>Type</th><th>Location</th><th>Detail</th></tr>
+    {% for f in findings %}
+    <tr>
+      <td class="sev sev-{{ f.severity }}">{{ f.severity|upper }}</td>
+      <td>{{ f.category }}</td><td>{{ f.type }}</td>
+      <td>{{ f.file }}{% if f.line %}:{{ f.line }}{% endif %}</td>
+      <td>{{ f.detail }}</td>
+    </tr>
+    {% endfor %}
+  </table></div>
+  {% else %}<p class="empty">No findings in this scan - clean.</p>{% endif %}
+</div>
+{% endblock %}
